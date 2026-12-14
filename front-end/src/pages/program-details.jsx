@@ -1,0 +1,78 @@
+import { useNavigate } from 'react-router-dom';
+import { DashboardNav } from '../components/navbar';
+import { SiteFooter } from '../components/footer';
+
+function ProgramOverview({ data }) {
+  const navigate = useNavigate();
+
+  return (
+    <div>
+      <DashboardNav />
+      <div className="program-synopsis-page">
+        <div className="program-synopsis-card">
+          <span className="hero-eyebrow">✦ Course Overview ✦</span>
+          <h2 className="program-synopsis-title">{data.title}</h2>
+          <p className="program-synopsis-text">{data.synopsis}</p>
+          {data.bookNote && (
+            <p className="program-synopsis-text program-synopsis-book">{data.bookNote}</p>
+          )}
+          <div className="register-btn-group program-synopsis-actions">
+            <button className="register-btn program-synopsis-btn" onClick={() => navigate('/registration')}>
+              Register Now
+            </button>
+            <span className="pay-later-text">Pay at the end of 1st month</span>
+          </div>
+        </div>
+      </div>
+      <SiteFooter />
+    </div>
+  );
+}
+
+const MAKTAB_ONLINE = {
+  title: 'Maktab Online',
+  synopsis: 'Primarily aimed at children (5–15), but we cater for all irrespective of age/gender. Maktab Online builds the foundations of Quran recitation and basic Islamic knowledge through structured, live online classes.',
+};
+
+const ARABIC_1 = {
+  title: 'Arabic I - Beginners',
+  synopsis: 'Arabic I introduces students with little to no prior exposure to the Arabic language, laying the groundwork in vocabulary, sentence structure, and grammar needed to progress to more advanced study.',
+};
+
+const ARABIC_2 = {
+  title: 'Arabic II - Intermediate',
+  synopsis: 'Arabic II builds on the foundations laid in Arabic I, deepening grammar and vocabulary while introducing students to more advanced sentence construction and classical terminology.',
+  bookNote: 'Course text: Hidayat al-Nahw ("The Guidance in Arabic Grammar"). This widely-used Darul Uloom textbook is based on the classical Al-Kafiya and presents the rules of Arabic syntax (nahw) in three parts — nouns (ism), verbs (fi’l), and particles (harf) — building each chapter on the last so students gain a thorough, structured grounding in sentence construction and case endings.',
+};
+
+const FIQH_1 = {
+  title: 'Fiqh I - Beginners (Ascent to Felicity)',
+  synopsis: 'Fiqh I covers the fundamentals of Islamic Jurisprudence through the classical text Ascent to Felicity, focusing on the essential rulings of worship that every Muslim should know.',
+  bookNote: 'Course text: Ascent to Felicity (Maraqi al-Sa’adat) by Imam Hasan al-Shurunbulali. A concise yet comprehensive Hanafi primer covering the Islamic creed alongside the five pillars of worship, as well as rulings on slaughtering, sacrifice, and hunting — long regarded as one of the most trusted introductory texts for students of Hanafi fiqh.',
+};
+
+const FIQH_2 = {
+  title: 'Fiqh II - Intermediate (Qudoori)',
+  synopsis: 'Fiqh II introduces students to the classical text Al-Qudoori, exploring rulings pertaining to worship, transactions, and family matters in greater depth.',
+  bookNote: 'Course text: Mukhtasar al-Quduri by Imam Abu’l-Husayn al-Quduri. A foundational Hanafi manual compiled from the school’s established transmissions, spanning purification, prayer, zakah, fasting, hajj, business transactions, marriage and family law, and judicial matters — one of the most widely studied texts in the Hanafi tradition.',
+};
+
+export function MaktabOnlineDetails() {
+  return <ProgramOverview data={MAKTAB_ONLINE} />;
+}
+
+export function ArabicIDetails() {
+  return <ProgramOverview data={ARABIC_1} />;
+}
+
+export function ArabicIIDetails() {
+  return <ProgramOverview data={ARABIC_2} />;
+}
+
+export function FiqhIDetails() {
+  return <ProgramOverview data={FIQH_1} />;
+}
+
+export function FiqhIIDetails() {
+  return <ProgramOverview data={FIQH_2} />;
+}
