@@ -19,6 +19,7 @@
     "@types/react-router-dom": "^5.3.3",
     "bootstrap": "^5.3.7",
     "i": "^0.3.7",
+    "iqra-global": "file:..",
     "mdb-react-ui-kit": "^9.0.0",
     "react": "^19.1.1",
     "react-bootstrap": "^2.10.10",
@@ -52,5 +53,6 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  }
+  },
+  "proxy": "http://localhost:5000"
 }

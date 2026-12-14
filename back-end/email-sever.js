@@ -96,7 +96,7 @@
 
 
 
-require("dotenv").config();
+require("dotenv").config({ path: require("path").join(__dirname, ".env") });
 
 const fs = require("fs");
 const path = require("path");
@@ -462,6 +462,21 @@ Submitted through the Iqra Global website.
     });
   }
 });
+
+// Serve the built React front-end (front-end/build) from the same server
+const FRONTEND_BUILD = path.join(__dirname, "..", "front-end", "build");
+
+if (fs.existsSync(FRONTEND_BUILD)) {
+  app.use(express.static(FRONTEND_BUILD));
+
+  // Single-page-app fallback so routes like /registration work on refresh
+  app.use((req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    res.sendFile(path.join(FRONTEND_BUILD, "index.html"));
+  });
+} else {
+  console.warn("front-end/build not found; run `npm run build` first.");
+}
 
 // Start Express server
 app.listen(PORT, () => {
