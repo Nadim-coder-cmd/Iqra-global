@@ -658,6 +658,25 @@ h1, h2, h3, .program-title, .section-title, .hero-title {
   outline: 1px solid var(--emerald-100);
 }
 
+/* Two images partly overlapping to save space (Arabic I) */
+.overlap-images {
+  position: relative;
+}
+
+.image-section.overlap-images img {
+  height: 260px;
+  width: auto;
+  max-width: 62%;
+  object-fit: cover;
+}
+
+.overlap-images .overlap-second {
+  margin-left: -18%;
+  margin-top: 40px;
+  position: relative;
+  z-index: 2;
+}
+
 .middle-section{
    margin-top: 70px;
    cursor:pointer;
@@ -739,7 +758,10 @@ h1, h2, h3, .program-title, .section-title, .hero-title {
 }
 
 .maktab-page .image-section img {
-  height: 160px;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
   margin-left: 0;
 }
 

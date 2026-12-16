@@ -31,7 +31,7 @@ function ProgramOverview({ data }) {
 
 const MAKTAB_ONLINE = {
   title: 'Maktab Online',
-  synopsis: 'Primarily aimed at children (5–15), but we cater for all irrespective of age/gender. Maktab Online builds the foundations of Quran recitation and basic Islamic knowledge through structured, live online classes.',
+  synopsis: 'Open to boys/men of all ages. Girls only 10 and under. Maktab Online builds the foundations of Quran recitation and basic Islamic knowledge through structured, live online classes.',
 };
 
 const ARABIC_1 = {

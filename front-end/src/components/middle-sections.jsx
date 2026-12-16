@@ -1,10 +1,11 @@
-import { FaCheckCircle, FaBookOpen, FaMicrophoneAlt, FaBrain, FaLanguage, FaHeart,FaCalendarAlt,FaClock,FaMoneyBillWave,FaPray, FaUssunnah } from 'react-icons/fa';
+import { FaCheckCircle, FaBookOpen, FaMicrophoneAlt, FaBrain, FaLanguage, FaHeart,FaCalendarAlt,FaClock,FaMoneyBillWave,FaPray, FaUssunnah, FaVideo, FaPlayCircle, FaUsers } from 'react-icons/fa';
 import { SiZoom } from 'react-icons/si';
 
 // import '../App.css';
 
 import img1 from '../images/maktab_poster.jpg';
 import img2 from '../images/arabic_books.webp';
+import img2b from '../images/tasheel_un_nahw.jpg';
 import img3 from '../images/hidaya-tun-nahw.jpeg';
 import img4 from '../images/ascent_to_felicity.jpg'
 import img5 from '../images/qudoori.jpeg'
@@ -21,7 +22,7 @@ return(
             {/* Left Column */}
             <div className="info-section">
                 <h4 className="middle-section">
-                    Primarily aimed at children (5–15), <br /> but we cater for all irrespective of age/gender
+                    Open to boys/men of all ages. <br /> Girls only 10 and under
                 </h4>
                 <h4 style={{ marginTop: 30 }}>What you will learn</h4>
                 <ul className="learning-list">
@@ -61,7 +62,7 @@ return(
 
             {/* Right Column - Image */}
             <div className="image-section">
-                <img className="middle-section" src={img1} alt="Program visual" />
+                <img className="middle-section" src={img1} alt="Program visual" onClick={() => navigate('/maktab-online')} />
             </div>
         </div>
     );
@@ -83,8 +84,9 @@ return(
                 {/* Right Column */}
 
 
-                <div className="image-section">
-                    <img className="middle-section" src={img2} alt="no image found" />
+                <div className="image-section overlap-images">
+                    <img className="middle-section" src={img2} alt="Arabic books" onClick={() => navigate('/arabic-1')} />
+                    <img className="middle-section overlap-second" src={img2b} alt="Tasheel al-Nahw book cover" onClick={() => navigate('/arabic-1')} />
                 </div>
 
                 <div className="program-details-card">
@@ -105,15 +107,30 @@ return(
                     <span className="value">1-2 years (subject to material coverage)</span>
                 </div>
                 <div className="program-field">
+                    <FaUsers className="program-icon" />
+                    <span className="label">Eligibility:</span>
+                    <span className="value">No age/gender restriction</span>
+                </div>
+                <div className="program-field">
                     <FaMoneyBillWave className="program-icon" />
                     <span className="label">Fees:</span>
                     <span className="value">$40/month</span>
+                </div>
+                <div className="program-field">
+                    <FaVideo className="program-icon" />
+                    <span className="label">Sessions/Lectures:</span>
+                    <span className="value">Recorded</span>
+                </div>
+                <div className="program-field">
+                    <FaPlayCircle className="program-icon" />
+                    <span className="label">Recorded Lectures:</span>
+                    <span className="value">Access provided</span>
                 </div>
                 <button className="register-btn" onClick={() => navigate('/arabic-1')}>Learn More</button>
             </div>
 
                 <div className="image-section">
-                    <img className="middle-section" src={img3} alt="no image found" />
+                    <img className="middle-section" src={img3} alt="Hidayat al-Nahw book cover" onClick={() => navigate('/arabic-2')} />
                 </div>
 
                 <div className="program-details-card">
@@ -134,9 +151,24 @@ return(
                     <span className="value">1-2 years (subject to material coverage)</span>
                 </div>
                 <div className="program-field">
+                    <FaUsers className="program-icon" />
+                    <span className="label">Eligibility:</span>
+                    <span className="value">No age/gender restriction</span>
+                </div>
+                <div className="program-field">
                     <FaMoneyBillWave className="program-icon" />
                     <span className="label">Fees:</span>
                     <span className="value">$50/month</span>
+                </div>
+                <div className="program-field">
+                    <FaVideo className="program-icon" />
+                    <span className="label">Sessions/Lectures:</span>
+                    <span className="value">Recorded</span>
+                </div>
+                <div className="program-field">
+                    <FaPlayCircle className="program-icon" />
+                    <span className="label">Recorded Lectures:</span>
+                    <span className="value">Access provided</span>
                 </div>
                 <button className="register-btn" onClick={() => navigate('/arabic-2')}>Learn More</button>
             </div>
@@ -234,7 +266,7 @@ return(
                 
                 
                 <div className="image-section">
-                    <img className="middle-section" src={img4} alt="no image found" />
+                    <img className="middle-section" src={img4} alt="Ascent to Felicity book cover" onClick={() => navigate('/fiqh-1')} />
                 </div>
 
                  <div className="program-details-card">
@@ -255,15 +287,30 @@ return(
                     <span className="value">1-2 years (subject to material coverage)</span>
                 </div>
                 <div className="program-field">
+                    <FaUsers className="program-icon" />
+                    <span className="label">Eligibility:</span>
+                    <span className="value">No age/gender restriction</span>
+                </div>
+                <div className="program-field">
                     <FaMoneyBillWave className="program-icon" />
                     <span className="label">Fees:</span>
                     <span className="value">$50/month</span>
+                </div>
+                <div className="program-field">
+                    <FaVideo className="program-icon" />
+                    <span className="label">Sessions/Lectures:</span>
+                    <span className="value">Recorded</span>
+                </div>
+                <div className="program-field">
+                    <FaPlayCircle className="program-icon" />
+                    <span className="label">Recorded Lectures:</span>
+                    <span className="value">Access provided</span>
                 </div>
                 <button className="register-btn" onClick={() => navigate('/fiqh-1')}>Learn More</button>
                </div>
 
                 <div className="image-section">
-                    <img className="middle-section" src={img5} alt="no image found" />
+                    <img className="middle-section" src={img5} alt="Qudoori book cover" onClick={() => navigate('/fiqh-2')} />
                 </div>
 
                  <div className="program-details-card">
@@ -284,9 +331,24 @@ return(
                     <span className="value">1-2 years (subject to material coverage)</span>
                 </div>
                 <div className="program-field">
+                    <FaUsers className="program-icon" />
+                    <span className="label">Eligibility:</span>
+                    <span className="value">No age/gender restriction</span>
+                </div>
+                <div className="program-field">
                     <FaMoneyBillWave className="program-icon" />
                     <span className="label">Fees:</span>
                     <span className="value">$50/month</span>
+                </div>
+                <div className="program-field">
+                    <FaVideo className="program-icon" />
+                    <span className="label">Sessions/Lectures:</span>
+                    <span className="value">Recorded</span>
+                </div>
+                <div className="program-field">
+                    <FaPlayCircle className="program-icon" />
+                    <span className="label">Recorded Lectures:</span>
+                    <span className="value">Access provided</span>
                 </div>
                 <button className="register-btn" onClick={() => navigate('/fiqh-2')}>Learn More</button>
             </div>
@@ -385,8 +447,9 @@ return(
     </div>
    <div className="content-row">
                 {/* Right Column */}
-                <div className="image-section">
-                    <img className="nav-course" src={img2} onClick={()=>navigate("/arabic")} alt="no image found" />
+                <div className="image-section overlap-images">
+                    <img className="nav-course" src={img2} onClick={()=>navigate("/arabic")} alt="Arabic books" />
+                    <img className="nav-course overlap-second" src={img2b} onClick={()=>navigate("/arabic")} alt="Tasheel al-Nahw book cover" />
                 </div>
 
                 <div className="image-section">

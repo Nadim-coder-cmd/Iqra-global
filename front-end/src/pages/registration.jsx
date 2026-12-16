@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {createPortal} from 'react-dom';
 import iqra from '../images/iqra.webp'
-import { COUNTRIES, COUNTRY_CITY_MAP } from '../data/locations';
+import { COUNTRIES, COUNTRY_CITY_MAP, COUNTRY_DIAL_CODES, COUNTRY_TO_DIAL_CODE } from '../data/locations';
 import '../App.css';
 
 import {
@@ -25,6 +25,7 @@ const EMPTY_FORM = {
   lastName: "",
   age: "",
   phone: "",
+  phoneCode: "+1",
   gender: "",
   country: "",
   city: "",
@@ -38,8 +39,8 @@ function validate(form) {
   const filled = (v) => typeof v === "string" && v.trim() !== "";
   const age = Number(form.age);
 
-  if (!filled(form.firstName)) errors.firstName = "First name is required.";
-  if (!filled(form.lastName)) errors.lastName = "Last name is required.";
+  if (!filled(form.firstName)) errors.firstName = "Student first name is required.";
+  if (!filled(form.lastName)) errors.lastName = "Student last name is required.";
   if (!filled(form.age) || !Number.isInteger(age) || age < 1 || age > 119) {
     errors.age = "Please enter a valid age.";
   } else if (age < PARENT_AGE_LIMIT && !filled(form.parentName)) {
@@ -63,6 +64,7 @@ const [form, setForm] = useState({
   lastName: "",
   age: "",
   phone: "",
+  phoneCode: "+1",
   gender: "",
   country: "",
   city: "",
@@ -84,7 +86,7 @@ const [showSuccess, setShowSuccess] = useState(false);
   };
 
   const handleCountryChange = (e) => {
-    setForm({ ...form, country: e.target.value, city: "" });
+    setForm({ ...form, country: e.target.value, city: "", phoneCode: COUNTRY_TO_DIAL_CODE[e.target.value] || form.phoneCode });
     setErrors({ ...errors, country: undefined, city: undefined });
   };
 
@@ -104,11 +106,12 @@ const [showSuccess, setShowSuccess] = useState(false);
 
     setSubmitting(true);
     try {
-      const response = await fetch("/send-email", {
+      const response = await fetch(`${process.env.REACT_APP_API_URL || ""}/send-email`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          phone: `${form.phoneCode} ${form.phone.trim()}`,
           parentName: showParentField ? form.parentName : "",
         }),
       });
@@ -159,12 +162,12 @@ const [showSuccess, setShowSuccess] = useState(false);
                   <MDBRow>
 
                     <MDBCol md='6'>
-                      <MDBInput wrapperClass='mb-4' label='First Name' size='lg' id='form1' name='firstName' type='text' value={form.firstName} onChange={handleChange}/>
+                      <MDBInput wrapperClass='mb-4' label='Student First Name' size='lg' id='form1' name='firstName' type='text' value={form.firstName} onChange={handleChange}/>
                       <FieldError name="firstName" />
                     </MDBCol>
 
                     <MDBCol md='6'>
-                      <MDBInput wrapperClass='mb-4' label='Last Name' size='lg' id='form2' name='lastName' type='text' value={form.lastName} onChange={handleChange}/>
+                      <MDBInput wrapperClass='mb-4' label='Student Last Name' size='lg' id='form2' name='lastName' type='text' value={form.lastName} onChange={handleChange}/>
                       <FieldError name="lastName" />
                     </MDBCol>
 
@@ -178,7 +181,14 @@ const [showSuccess, setShowSuccess] = useState(false);
                     </MDBCol>
 
                     <MDBCol md='6'>
-                      <MDBInput wrapperClass='mb-4' label='Phone Number' size='lg' id='form7' name='phone' type='tel' value={form.phone} onChange={handleChange}/>
+                      <div className="d-flex mb-4 gap-2">
+                        <select className="form-select" style={{ maxWidth: 110 }} aria-label="Country code" name="phoneCode" value={form.phoneCode} onChange={handleChange}>
+                          {COUNTRY_DIAL_CODES.map((c) => (
+                            <option key={c.code} value={c.code}>{c.label}</option>
+                          ))}
+                        </select>
+                        <MDBInput wrapperClass='flex-grow-1' label='Phone Number' size='lg' id='form7' name='phone' type='tel' value={form.phone} onChange={handleChange}/>
+                      </div>
                       <FieldError name="phone" />
                     </MDBCol>
 
