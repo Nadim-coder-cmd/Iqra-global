@@ -5,15 +5,35 @@ import vid02 from '../videos/maktab.mp4'
 import vid03 from '../videos/quran2.mp4'
 import vid04 from '../videos/fiqh.mp4'
 import img from '../images/iqra.webp'
+import { useEffect, useState } from 'react'
+import staticBg from '../images/background_01.jpg'
+
+// Skip heavy background videos on phones / reduced-motion to save data and battery
+function useSkipVideo() {
+  const query = '(max-width: 768px), (prefers-reduced-motion: reduce)';
+  const [skip, setSkip] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const onChange = () => setSkip(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return skip;
+}
 
 function HeroVideo({ video, eyebrow, title, subtitle, ctaText, ctaTarget }) {
   const navigate = useNavigate();
+  const skipVideo = useSkipVideo();
 
   return (
     <div className="video-header">
-      <video autoPlay muted loop playsInline className="background-video">
-        <source src={video} type="video/mp4" />
-      </video>
+      {skipVideo ? (
+        <div className="hero-static-bg" style={{ backgroundImage: `url(${staticBg})` }} />
+      ) : (
+        <video autoPlay muted loop playsInline preload="metadata" className="background-video">
+          <source src={video} type="video/mp4" />
+        </video>
+      )}
       <div className="hero-overlay" />
       <div className="hero-geo-pattern" />
 
@@ -36,7 +56,7 @@ export const Header1 = () => (
     video={vid01}
     eyebrow="Where Learning Never Ends"
     title="Iqra Foundation"
-    subtitle={'"Recite and climb the ranks of Paradise, and recite in a slow, measured, rhythmic manner, the way you used to recite in the world." — The Holy Prophet ﷺ'}
+    subtitle={'Abdullah ibn Amr ibn-ul-Aaas reports the Noble Messenger of Allah ﷺ saying: "Recite and climb the ranks of Paradise, and recite in a slow, measured, rhythmic manner, the way you used to recite in the world." (Tirmizi, Nasaai, Abu Dawud, Ahmed)'}
     ctaText="Explore Our Courses"
     ctaTarget="/courses"
   />

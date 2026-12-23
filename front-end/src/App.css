@@ -1139,3 +1139,209 @@ h1, h2, h3, .program-title, .section-title, .hero-title {
     flex-direction: column;
   }
 }
+
+/* Manual-entry inputs placed inside MDB .form-outline (which strips borders) */
+.form-outline .form-control.manual-input,
+.form-control.manual-input {
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  background: #ffffff;
+  padding: 0.375rem 0.75rem;
+  min-height: 38px;
+}
+
+.form-control.manual-input:focus {
+  border-color: var(--emerald-500, #198754);
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.2);
+}
+
+/* ==========================================================================
+   Mobile optimisation
+   ========================================================================== */
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img, video {
+  max-width: 100%;
+}
+
+.hero-static-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 768px) {
+  /* Hero: grow with content instead of a fixed viewport height */
+  .video-header,
+  .maktab-page .video-header {
+    height: auto;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    padding: 44px 0;
+  }
+
+  .header-content,
+  .maktab-page .header-content {
+    top: auto;
+    transform: none;
+    padding: 0 18px;
+    width: 100%;
+  }
+
+  .hero-title { margin-bottom: 12px; }
+  .hero-subtitle { font-size: 0.98rem; line-height: 1.6; margin-bottom: 20px; }
+  .hero-eyebrow { font-size: 0.7rem; letter-spacing: 1.2px; }
+  .hero-cta { padding: 12px 26px; }
+
+  /* Navbar */
+  .site-navbar { padding: 8px 0; }
+  .site-navbar-title { font-size: 1.15rem; }
+  .site-navbar-nav { padding: 10px 0; }
+  .site-navbar-nav .nav-link { margin: 2px 0; padding: 12px 16px !important; }
+  .site-navbar-nav .site-navbar-cta { margin: 8px 0 0; text-align: center; }
+
+  /* Sections & banners */
+  .section { padding: 44px 16px; }
+  .section-title { font-size: 1.6rem; }
+  .section-text { font-size: 1rem; line-height: 1.8; }
+
+  .section-title2 {
+    padding: 2.5rem 1rem;
+    margin-top: 1.5rem;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .section-title-enhanced { padding: 24px 12px; }
+  .section-title-enhanced-text,
+  .title-text-enhanced,
+  .title-enhanced-text,
+  .stitle-enhanced-text { font-size: 24px; }
+
+  .course-category-header h3 { font-size: 22px; }
+  .program-title { font-size: 24px; }
+
+  /* Homepage cards & carousel */
+  .custom-card { width: 100% !important; max-width: 24rem; }
+  .featured-carousel { padding: 24px 8px; }
+  .featured-carousel-img, .featured-carousel-img-lg { max-height: 220px; }
+
+  /* Program pages: stack each course as  title > image > details > what you'll learn */
+  .program-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 16px;
+  }
+
+  .program-stack .program-headers,
+  .program-stack .fiqh-headers,
+  .program-stack .program-row-top,
+  .program-stack .program-row-bottom {
+    display: contents;
+  }
+
+  .program-stack .program-headers > :nth-child(1),
+  .program-stack .fiqh-headers > :nth-child(1) { order: 0; margin: 12px 0 0; }
+  .program-stack .program-row-top > :nth-child(1) { order: 1; }
+  .program-stack .program-row-top > :nth-child(2) { order: 2; }
+  .program-stack .program-row-bottom > :nth-child(1) { order: 3; }
+  .program-stack .program-headers > :nth-child(2),
+  .program-stack .fiqh-headers > :nth-child(2) { order: 4; margin: 24px 0 0; }
+  .program-stack .program-row-top > :nth-child(3) { order: 5; }
+  .program-stack .program-row-top > :nth-child(4) { order: 6; }
+  .program-stack .program-row-bottom > :nth-child(2) { order: 7; }
+
+  .content-row { gap: 18px; margin-top: 18px; }
+
+  .info-section,
+  .program-details-card {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .learning-list { font-size: 16px; }
+
+  .program-field {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    font-size: 15px;
+  }
+
+  .image-section { width: 100%; }
+
+  .image-section img,
+  .maktab-page .image-section img {
+    height: auto;
+    max-height: 280px;
+    max-width: 100%;
+  }
+
+  .image-section.overlap-images img {
+    height: 220px;
+    max-width: 58%;
+  }
+
+  .middle-section { margin-top: 0; }
+
+  .register-btn { padding: 12px 22px; }
+  .register-btn-group { width: 100%; }
+
+  /* Course overview pages */
+  .program-synopsis-page { padding: 24px 14px; min-height: auto; }
+  .program-synopsis-card { padding: 32px 20px; }
+  .program-synopsis-text { font-size: 1.05rem; }
+
+  /* Registration */
+  .registration-page { padding: 16px 0; }
+  .registration-heading { font-size: 1.3rem; margin-bottom: 1.5rem !important; }
+
+  /* Success modal */
+  .success-card { padding: 36px 20px 28px; }
+  .success-title { font-size: 1.35rem; }
+
+  /* Hero: darker overlay so text stays readable over the static image */
+  .hero-overlay {
+    background: linear-gradient(180deg, rgba(5, 46, 32, 0.72) 0%, rgba(5, 46, 32, 0.85) 100%);
+  }
+
+  /* Maktab: show the poster first */
+  .maktab-content-row .image-section { order: -1; }
+
+  /* Registration: keep the card off the screen edges */
+  .registration-page { padding: 16px 12px; }
+  .registration-page .row { margin-left: 0; margin-right: 0; }
+  .registration-page form { width: 100%; }
+  .registration-page .card-body .row > * { padding-left: 0; padding-right: 0; }
+  .registration-page .form-outline { min-width: 0; }
+  .registration-page select[name="phoneCode"] { max-width: 150px !important; }
+
+  /* Footer: in a column layout flex-basis acts as height, so reset it */
+  .footer-col, .footer-brand { flex: 0 0 auto; min-width: 0; }
+  .site-footer { margin-top: 40px; }
+  .site-footer-inner { padding: 40px 20px 24px; gap: 24px; }
+  .footer-link { padding: 4px 0; }
+}
+
+@media (max-width: 400px) {
+  .hero-title { font-size: 1.8rem; }
+  .site-navbar-title { font-size: 1.05rem; }
+  .program-details-card, .info-section { padding: 16px; }
+}
+
+/* No hover-lift on touch devices (avoids sticky hover states) */
+@media (hover: none) {
+  .custom-card:hover,
+  .nav-course:hover,
+  .register-btn:hover,
+  .hero-cta:hover {
+    transform: none;
+  }
+}

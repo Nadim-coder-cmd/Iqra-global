@@ -18,6 +18,7 @@ import {
 from 'mdb-react-ui-kit';
 
 const PARENT_AGE_LIMIT = 14;
+const OTHER = "Other";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const EMPTY_FORM = {
@@ -26,6 +27,9 @@ const EMPTY_FORM = {
   age: "",
   phone: "",
   phoneCode: "+1",
+  customPhoneCode: "",
+  customCountry: "",
+  customCity: "",
   gender: "",
   country: "",
   city: "",
@@ -50,7 +54,13 @@ function validate(form) {
   else if (form.phone.replace(/\D/g, "").length < 7) errors.phone = "Please enter a valid phone number.";
   if (!filled(form.gender)) errors.gender = "Please select a gender.";
   if (!filled(form.country)) errors.country = "Please select a country.";
-  if (!filled(form.city)) errors.city = "Please select a city.";
+  else if (form.country === OTHER && !filled(form.customCountry)) errors.customCountry = "Please enter your country.";
+  if (form.country === OTHER) {
+    if (!filled(form.customCity)) errors.customCity = "Please enter your city.";
+  } else if (!filled(form.city)) errors.city = "Please select a city.";
+  if (form.phoneCode === OTHER && !/^\+?\d{1,4}$/.test(form.customPhoneCode.trim())) {
+    errors.customPhoneCode = "Enter a valid country code, e.g. +65.";
+  }
   if (!filled(form.course)) errors.course = "Please select a course.";
   if (!filled(form.email)) errors.email = "Email is required.";
   else if (!EMAIL_REGEX.test(form.email.trim())) errors.email = "Please enter a valid email address.";
@@ -65,6 +75,9 @@ const [form, setForm] = useState({
   age: "",
   phone: "",
   phoneCode: "+1",
+  customPhoneCode: "",
+  customCountry: "",
+  customCity: "",
   gender: "",
   country: "",
   city: "",
@@ -86,8 +99,8 @@ const [showSuccess, setShowSuccess] = useState(false);
   };
 
   const handleCountryChange = (e) => {
-    setForm({ ...form, country: e.target.value, city: "", phoneCode: COUNTRY_TO_DIAL_CODE[e.target.value] || form.phoneCode });
-    setErrors({ ...errors, country: undefined, city: undefined });
+    setForm({ ...form, country: e.target.value, city: "", phoneCode: e.target.value === OTHER ? OTHER : (COUNTRY_TO_DIAL_CODE[e.target.value] || form.phoneCode), customCountry: "", customCity: "" });
+    setErrors({ ...errors, country: undefined, city: undefined, customCountry: undefined, customCity: undefined });
   };
 
   const resetForm = () => {
@@ -104,6 +117,11 @@ const [showSuccess, setShowSuccess] = useState(false);
       return;
     }
 
+    const customCode = form.customPhoneCode.trim();
+    const dialCode = form.phoneCode === OTHER
+      ? (customCode.startsWith("+") ? customCode : `+${customCode}`)
+      : form.phoneCode;
+
     setSubmitting(true);
     try {
       const response = await fetch(`${process.env.REACT_APP_API_URL || ""}/send-email`, {
@@ -111,7 +129,9 @@ const [showSuccess, setShowSuccess] = useState(false);
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
-          phone: `${form.phoneCode} ${form.phone.trim()}`,
+          country: form.country === OTHER ? form.customCountry.trim() : form.country,
+          city: form.country === OTHER ? form.customCity.trim() : form.city,
+          phone: `${dialCode} ${form.phone.trim()}`,
           parentName: showParentField ? form.parentName : "",
         }),
       });
@@ -186,9 +206,14 @@ const [showSuccess, setShowSuccess] = useState(false);
                           {COUNTRY_DIAL_CODES.map((c) => (
                             <option key={c.code} value={c.code}>{c.label}</option>
                           ))}
+                          <option value={OTHER}>Other</option>
                         </select>
+                        {form.phoneCode === OTHER && (
+                          <input type="text" className="form-control manual-input" style={{ maxWidth: 90 }} placeholder="+code" aria-label="Enter country code" name="customPhoneCode" value={form.customPhoneCode} onChange={handleChange} maxLength={5} />
+                        )}
                         <MDBInput wrapperClass='flex-grow-1' label='Phone Number' size='lg' id='form7' name='phone' type='tel' value={form.phone} onChange={handleChange}/>
                       </div>
+                      <FieldError name="customPhoneCode" />
                       <FieldError name="phone" />
                     </MDBCol>
 
@@ -219,20 +244,29 @@ const [showSuccess, setShowSuccess] = useState(false);
                             <option key={country} value={country}>{country}</option>
                           ))}
                         </select>
+                        {form.country === OTHER && (
+                          <input type="text" className="form-control manual-input mt-2" placeholder="Enter your country" autoFocus aria-label="Country (manual entry)" name="customCountry" value={form.customCountry} onChange={handleChange} />
+                        )}
                         <FieldError name="country" />
+                        <FieldError name="customCountry" />
                       </div>
                     </MDBCol>
 
                     <MDBCol md='6'>
                       <div className="form-outline mb-4">
                         <label className="form-label" htmlFor="citySelect">City</label>
-                        <select className="form-select" id="citySelect" name="city" value={form.city} onChange={handleChange} disabled={!form.country}>
-                          <option value="">{form.country ? "Choose..." : "Select a country first"}</option>
-                          {(COUNTRY_CITY_MAP[form.country] || []).map((city) => (
-                            <option key={city} value={city}>{city}</option>
-                          ))}
-                        </select>
+                        {form.country === OTHER ? (
+                          <input type="text" className="form-control manual-input" id="citySelect" placeholder="Enter your city" name="customCity" value={form.customCity} onChange={handleChange} />
+                        ) : (
+                          <select className="form-select" id="citySelect" name="city" value={form.city} onChange={handleChange} disabled={!form.country}>
+                            <option value="">{form.country ? "Choose..." : "Select a country first"}</option>
+                            {(COUNTRY_CITY_MAP[form.country] || []).map((city) => (
+                              <option key={city} value={city}>{city}</option>
+                            ))}
+                          </select>
+                        )}
                         <FieldError name="city" />
+                        <FieldError name="customCity" />
                       </div>
                     </MDBCol>
 

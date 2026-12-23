@@ -1,4 +1,4 @@
-import { FaCheckCircle, FaBookOpen, FaMicrophoneAlt, FaBrain, FaLanguage, FaHeart,FaCalendarAlt,FaClock,FaMoneyBillWave,FaPray, FaUssunnah, FaVideo, FaPlayCircle, FaUsers } from 'react-icons/fa';
+import { FaCheckCircle, FaBookOpen, FaMicrophoneAlt, FaBrain, FaLanguage, FaHeart,FaCalendarAlt,FaClock,FaMoneyBillWave,FaPray, FaUssunnah, FaVideo, FaPlayCircle, FaUsers, FaClipboardCheck } from 'react-icons/fa';
 import { SiZoom } from 'react-icons/si';
 
 // import '../App.css';
@@ -41,7 +41,12 @@ return(
                 <div className="program-field">
                     <FaCalendarAlt className="program-icon" />
                     <span className="label">Start Date:</span>
-                    <span className="value">January 2027</span>
+                    <span className="value">February 2027</span>
+                </div>
+                <div className="program-field">
+                    <FaClipboardCheck className="program-icon" />
+                    <span className="label">Registrations:</span>
+                    <span className="value">Open</span>
                 </div>
                 <div className="program-field">
                     <FaClock className="program-icon" />
@@ -72,7 +77,7 @@ return(
 export  function Middle02(){
 const navigate=useNavigate();
 return(
-    <div>
+    <div className="program-stack">
        <div className="program-headers">
         <h2 className="program-title">Arabic I - Beginners</h2>
 
@@ -80,7 +85,7 @@ return(
         </div>
 
 
-        <div className="content-row">
+        <div className="content-row program-row-top">
                 {/* Right Column */}
 
 
@@ -94,7 +99,12 @@ return(
                 <div className="program-field">
                     <FaCalendarAlt className="program-icon" />
                     <span className="label">Start Date:</span>
-                    <span className="value">January 2027</span>
+                    <span className="value">February 2027</span>
+                </div>
+                <div className="program-field">
+                    <FaClipboardCheck className="program-icon" />
+                    <span className="label">Registrations:</span>
+                    <span className="value">Open</span>
                 </div>
                 <div className="program-field">
                     <FaClock className="program-icon" />
@@ -138,7 +148,12 @@ return(
                 <div className="program-field">
                     <FaCalendarAlt className="program-icon" />
                     <span className="label">Start Date:</span>
-                    <span className="value">January 2027</span>
+                    <span className="value">February 2027</span>
+                </div>
+                <div className="program-field">
+                    <FaClipboardCheck className="program-icon" />
+                    <span className="label">Registrations:</span>
+                    <span className="value">Open</span>
                 </div>
                 <div className="program-field">
                     <FaClock className="program-icon" />
@@ -174,7 +189,7 @@ return(
             </div>
         </div>
 
-                <div className="content-row">
+                <div className="content-row program-row-bottom">
                 {/* Left Column-Arabic I */}
                 <div className="info-section">
 
@@ -251,7 +266,7 @@ const [isOpen, setIsOpen] = useState(false);
 const [isOpen2, setIsOpen2] = useState(false);
 const navigate=useNavigate();
 return(
-    <div>
+    <div className="program-stack">
        <div className="fiqh-headers">
         <h2 className="program-title">Fiqh I - Beginners
             
@@ -261,7 +276,7 @@ return(
         </div>
     
         
-        <div className="content-row">
+        <div className="content-row program-row-top">
                 {/* Right Column */}
                 
                 
@@ -274,7 +289,12 @@ return(
                 <div className="program-field">
                     <FaCalendarAlt className="program-icon" />
                     <span className="label">Start Date:</span>
-                    <span className="value">January 2027</span>
+                    <span className="value">February 2027</span>
+                </div>
+                <div className="program-field">
+                    <FaClipboardCheck className="program-icon" />
+                    <span className="label">Registrations:</span>
+                    <span className="value">Open</span>
                 </div>
                 <div className="program-field">
                     <FaClock className="program-icon" />
@@ -318,7 +338,12 @@ return(
                 <div className="program-field">
                     <FaCalendarAlt className="program-icon" />
                     <span className="label">Start Date:</span>
-                    <span className="value">January 2027</span>
+                    <span className="value">February 2027</span>
+                </div>
+                <div className="program-field">
+                    <FaClipboardCheck className="program-icon" />
+                    <span className="label">Registrations:</span>
+                    <span className="value">Open</span>
                 </div>
                 <div className="program-field">
                     <FaClock className="program-icon" />
@@ -354,7 +379,7 @@ return(
             </div>
         </div>
                 
-                <div className="content-row">
+                <div className="content-row program-row-bottom">
                 {/* Left Column-Ascent to felicity */}
                 <div className="info-section">
                     
