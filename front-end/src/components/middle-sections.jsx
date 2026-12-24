@@ -51,7 +51,7 @@ return(
                 <div className="program-field">
                     <FaClock className="program-icon" />
                     <span className="label">Timings:</span>
-                    <span className="value">Mon–Fri, 5:00–7:00 PM</span>
+                    <span className="value">Mon–Thu, 5:00–7:00 PM</span>
                 </div>
                 <div className="program-field">
                     <FaMoneyBillWave className="program-icon" />
