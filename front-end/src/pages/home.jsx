@@ -59,6 +59,9 @@ const courses = [
         <meta property="og:description" content="Live online Quran, Arabic, and Fiqh courses for all ages. Structured, affordable, and taught by qualified instructors." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://iqra-global.com/" />
+        <meta property="og:image" content="https://iqra-global.com/iqra-og.webp" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
       </Helmet>
       {/* Navbar */}
       

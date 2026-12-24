@@ -166,6 +166,7 @@ const [showSuccess, setShowSuccess] = useState(false);
         <meta name="description" content="Enrol in Iqra Foundation's online Islamic courses — Maktab, Arabic, or Fiqh. Complete the registration form to secure your spot in a live online class." />
         <meta property="og:title" content="Register – Iqra Foundation" />
         <meta property="og:description" content="Enrol in Maktab, Arabic, or Fiqh online courses. Complete the registration form to get started." />
+        <meta property="og:image" content="https://iqra-global.com/iqra-og.webp" />
         <meta property="og:url" content="https://iqra-global.com/registration" />
       </Helmet>
 
