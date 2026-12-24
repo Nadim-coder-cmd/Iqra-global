@@ -9,10 +9,10 @@
   "scripts": {
     "install:frontend": "npm --prefix front-end install --include=dev",
     "build": "npm run install:frontend && npm --prefix front-end run build",
-    "start": "node back-end/email-sever.js",
+    "start": "npm run build && node back-end/email-sever.js",
     "dev:frontend": "npm --prefix front-end start",
     "dev:backend": "node back-end/email-sever.js",
-    "dev": "node back-end/email-sever.js"
+    "dev": "npm run build && node back-end/email-sever.js"
   },
   "dependencies": {
     "@azure/msal-node": "^7.2.4",
