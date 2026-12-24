@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import { Helmet } from 'react-helmet-async';
 import {createPortal} from 'react-dom';
 import iqra from '../images/iqra.webp'
 import { COUNTRIES, COUNTRY_CITY_MAP, COUNTRY_DIAL_CODES, COUNTRY_TO_DIAL_CODE } from '../data/locations';
@@ -160,6 +161,13 @@ const [showSuccess, setShowSuccess] = useState(false);
 
   return (
     <MDBContainer fluid className='registration-page'>
+      <Helmet>
+        <title>Register for a Course – Iqra Foundation</title>
+        <meta name="description" content="Enrol in Iqra Foundation's online Islamic courses — Maktab, Arabic, or Fiqh. Complete the registration form to secure your spot in a live online class." />
+        <meta property="og:title" content="Register – Iqra Foundation" />
+        <meta property="og:description" content="Enrol in Maktab, Arabic, or Fiqh online courses. Complete the registration form to get started." />
+        <meta property="og:url" content="https://iqra-global.com/registration" />
+      </Helmet>
 
       <MDBRow className='d-flex justify-content-center align-items-center h-100'>
         <form onSubmit={handleSubmit} noValidate>
