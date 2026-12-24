@@ -56,7 +56,7 @@ export const Header1 = () => (
     video={vid01}
     eyebrow="Where Learning Never Ends"
     title="Iqra Foundation"
-    subtitle={'Abdullah ibn Amr ibn-ul-Aaas reports the Noble Messenger of Allah ﷺ saying: "Recite and climb the ranks of Paradise, and recite in a slow, measured, rhythmic manner, the way you used to recite in the world." (Tirmizi, Nasaai, Abu Dawud, Ahmed)'}
+    subtitle={'Abdullah ibn Amr ibn-ul-Aaas رضي الله عنه reports the Noble Messenger of Allah ﷺ saying: "Recite and climb the ranks of Paradise, and recite in a slow, measured, rhythmic manner, the way you used to recite in the world." (Tirmizi, Nasaai, Abu Dawud, Ahmed)'}
     ctaText="Explore Our Courses"
     ctaTarget="/courses"
   />
