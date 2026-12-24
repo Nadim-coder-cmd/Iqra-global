@@ -1345,3 +1345,26 @@ img, video {
     transform: none;
   }
 }
+
+/* Mobile menu button: Bootstrap's default icon is dark, invisible on the green navbar */
+.site-navbar .navbar-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 6px 10px;
+}
+
+.site-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(232, 199, 102, 0.5);
+}
+
+.site-navbar .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.5' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+@media (max-width: 991.98px) {
+  .site-navbar .navbar-collapse {
+    background: rgba(5, 46, 32, 0.98);
+    border-top: 1px solid rgba(232, 199, 102, 0.3);
+    margin-top: 8px;
+    border-radius: 0 0 14px 14px;
+  }
+}

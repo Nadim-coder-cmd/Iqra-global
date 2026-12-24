@@ -104,6 +104,11 @@ const dns = require("dns").promises;
 const express = require("express");
 const cors = require("cors");
 const {
+  initDb,
+  saveRegistration,
+  DuplicateRegistrationError,
+} = require("./db");
+const {
   ConfidentialClientApplication,
 } = require("@azure/msal-node");
 
@@ -379,6 +384,28 @@ app.post("/send-email", async (req, res) => {
     errors.email = "Please enter a valid email address.";
   }
 
+  // Keep values within the database column sizes
+  const maxLengths = {
+    firstName: 100,
+    lastName: 100,
+    parentName: 150,
+    country: 100,
+    city: 100,
+    phone: 30,
+    email: 190,
+    course: 40,
+  };
+  for (const [field, max] of Object.entries(maxLengths)) {
+    const value = req.body[field];
+    if (
+      !errors[field] &&
+      typeof value === "string" &&
+      value.trim().length > max
+    ) {
+      errors[field] = `Must be ${max} characters or fewer.`;
+    }
+  }
+
   if (Object.keys(errors).length > 0) {
     return res.status(400).json({
       success: false,
@@ -397,6 +424,39 @@ app.post("/send-email", async (req, res) => {
           "This email address doesn't appear to exist. Please check it.",
       },
     });
+  }
+
+  // ----- Save the registration to the database -----
+  let savedToDatabase = false;
+
+  try {
+    const id = await saveRegistration({
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      age: ageNumber,
+      parentName: isMinor ? parentName.trim() : null,
+      gender: gender.trim(),
+      country: country.trim(),
+      city: city.trim(),
+      phone: phone.trim(),
+      email: email.trim().toLowerCase(),
+      course: course.trim(),
+    });
+    savedToDatabase = id !== null;
+  } catch (error) {
+    if (error instanceof DuplicateRegistrationError) {
+      return res.status(409).json({
+        success: false,
+        message: "Already registered.",
+        errors: {
+          email:
+            "This email is already registered for this course.",
+        },
+      });
+    }
+    // Don't lose the registrant: the admin email below still carries
+    // their details. Log the problem and flag it in that email.
+    console.error("Database save failed:", error.message);
   }
 
   try {
@@ -418,7 +478,11 @@ City: ${city || "N/A"}
 Course: ${course || "N/A"}
 Email: ${email}
 
-Submitted through the Iqra Global website.
+Submitted through the Iqra Global website.${
+      require("./db").isConfigured && !savedToDatabase
+        ? "\n\nWARNING: this registration could NOT be saved to the database. Please record it manually."
+        : ""
+    }
     `.trim();
 
     await sendEmail(subject, content, email.trim());
@@ -478,9 +542,11 @@ if (fs.existsSync(FRONTEND_BUILD)) {
   console.warn("front-end/build not found; run `npm run build` first.");
 }
 
-// Start Express server
-app.listen(PORT, () => {
-  console.log(
-    `Server running on http://localhost:${PORT}`
-  );
+// Start Express server (after the database table is ready)
+initDb().finally(() => {
+  app.listen(PORT, () => {
+    console.log(
+      `Server running on http://localhost:${PORT}`
+    );
+  });
 });
