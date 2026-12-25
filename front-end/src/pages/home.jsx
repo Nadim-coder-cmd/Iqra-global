@@ -52,9 +52,12 @@ const courses = [
 
   return (
     <div className="container-fluid px-0">
+      
+      
       <Helmet>
         <title>Iqra Foundation – Online Islamic Learning | Quran, Arabic & Fiqh</title>
         <meta name="description" content="Iqra Foundation offers live online Quran, Arabic, and Fiqh courses for all ages. Structured, affordable, and taught by qualified instructors. Enrol today." />
+        <meta name="google-site-verification" content="sAg5JfN7bGqsXFYCOIs-eG9ZZqLzp5JGB2JyXXuz0ik" />
         <meta property="og:title" content="Iqra Foundation – Online Islamic Learning" />
         <meta property="og:description" content="Live online Quran, Arabic, and Fiqh courses for all ages. Structured, affordable, and taught by qualified instructors." />
         <meta property="og:type" content="website" />
