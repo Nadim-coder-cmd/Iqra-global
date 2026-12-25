@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { DashboardNav } from '../components/navbar';
 import { SiteFooter } from '../components/footer';
 
@@ -7,6 +8,13 @@ function ProgramOverview({ data }) {
 
   return (
     <div>
+      <Helmet>
+        <title>{data.title} – Iqra Foundation</title>
+        <meta name="description" content={data.synopsis.slice(0, 155)} />
+        <meta property="og:title" content={data.title + ' – Iqra Foundation'} />
+        <meta property="og:description" content={data.synopsis.slice(0, 155)} />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <DashboardNav />
       <div className="program-synopsis-page">
         <div className="program-synopsis-card">

@@ -1,4 +1,5 @@
 import React from "react";
+import { Helmet } from 'react-helmet-async';
 
 import img1 from '../images/quran.jpg';
 
@@ -51,6 +52,14 @@ const courses = [
 
   return (
     <div className="container-fluid px-0">
+      <Helmet>
+        <title>Iqra Foundation – Online Islamic Learning | Quran, Arabic & Fiqh</title>
+        <meta name="description" content="Iqra Foundation offers live online Quran, Arabic, and Fiqh courses for all ages. Structured, affordable, and taught by qualified instructors. Enrol today." />
+        <meta property="og:title" content="Iqra Foundation – Online Islamic Learning" />
+        <meta property="og:description" content="Live online Quran, Arabic, and Fiqh courses for all ages. Structured, affordable, and taught by qualified instructors." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://iqra-global.com/" />
+      </Helmet>
       {/* Navbar */}
       
       <DashboardNav/>
@@ -67,8 +76,8 @@ const courses = [
    <Carousel.Item>
     <img
       className="featured-carousel-img featured-carousel-img-lg"
-      src={img1}   // first image (quran.jpg)
-      alt="Quran"
+      src={img1}
+      alt="Student reciting the Quran during an Iqra Foundation online class"
     />
     <Carousel.Caption>
       <h3>Learn Quran</h3>
@@ -79,8 +88,8 @@ const courses = [
   <Carousel.Item>
     <img
       className="featured-carousel-img featured-carousel-img-lg"
-      src={img2}   // second image (iqra.webp)
-      alt="Iqra Foundation"
+      src={img2}
+      alt="Arabic grammar textbook used in Iqra Foundation's Arabic courses"
     />
     <Carousel.Caption>
       <h3>Arabic</h3>
@@ -91,8 +100,8 @@ const courses = [
   <Carousel.Item>
     <img
       className="featured-carousel-img"
-      src={img4} // example external image
-      alt="Courses"
+      src={img4}
+      alt="Classical Fiqh text studied in Iqra Foundation's jurisprudence courses"
     />
     <Carousel.Caption>
       <h3>Fiqh</h3>
@@ -131,7 +140,13 @@ const courses = [
 export function Courses(){
 return(
 <div className="container">
-
+<Helmet>
+  <title>All Courses – Iqra Foundation | Quran, Arabic & Fiqh Online</title>
+  <meta name="description" content="Browse all online Islamic courses at Iqra Foundation — Maktab Online, Arabic I & II, and Fiqh I & II. Live classes, qualified instructors, flexible scheduling." />
+  <meta property="og:title" content="All Courses – Iqra Foundation" />
+  <meta property="og:description" content="Browse Maktab Online, Arabic, and Fiqh courses. Live classes with qualified instructors." />
+  <meta property="og:url" content="https://iqra-global.com/courses" />
+</Helmet>
 <DashboardNav/>
 <Header1/>
 <Title01/>
@@ -145,6 +160,13 @@ return(
 export function Maktab(){
     return(
        <div className="container maktab-page">
+      <Helmet>
+        <title>Maktab Online – Quran & Islamic Basics | Iqra Foundation</title>
+        <meta name="description" content="Maktab Online at Iqra Foundation teaches Quran recitation and foundational Islamic knowledge through live online classes. Open to all ages." />
+        <meta property="og:title" content="Maktab Online – Iqra Foundation" />
+        <meta property="og:description" content="Live online Quran recitation and Islamic basics. Open to boys and men of all ages; girls 10 and under." />
+        <meta property="og:url" content="https://iqra-global.com/maktab" />
+      </Helmet>
       {/* Navbar */}
 
     <DashboardNav/>
@@ -162,6 +184,13 @@ export function Maktab(){
 export function Arabic(){
     return(
        <div className="container">
+      <Helmet>
+        <title>Arabic Courses – Beginners & Intermediate | Iqra Foundation</title>
+        <meta name="description" content="Learn Arabic online with Iqra Foundation. Arabic I covers vocabulary and grammar fundamentals; Arabic II deepens classical language skills for Quran and Islamic texts." />
+        <meta property="og:title" content="Arabic Courses – Iqra Foundation" />
+        <meta property="og:description" content="Online Arabic courses from beginner to intermediate. Build the language skills to read the Quran and classical Islamic texts." />
+        <meta property="og:url" content="https://iqra-global.com/arabic" />
+      </Helmet>
       {/* Navbar */}
       
   
@@ -180,6 +209,13 @@ export function Arabic(){
 export function Fiqh(){
     return(
        <div className="container">
+      <Helmet>
+        <title>Fiqh Courses – Islamic Jurisprudence Online | Iqra Foundation</title>
+        <meta name="description" content="Study Hanafi Fiqh online with Iqra Foundation. Fiqh I covers Ascent to Felicity; Fiqh II studies Al-Qudoori. Qualified instructors, live classes." />
+        <meta property="og:title" content="Fiqh Courses – Iqra Foundation" />
+        <meta property="og:description" content="Online Hanafi jurisprudence courses covering worship, transactions, and family law from classical texts." />
+        <meta property="og:url" content="https://iqra-global.com/fiqh" />
+      </Helmet>
       {/* Navbar */}
       
       <DashboardNav/> 
@@ -200,6 +236,13 @@ export function About(){
 return (
   
     <div className="container-fluid px-0">
+      <Helmet>
+        <title>About Us – Iqra Foundation | Our Mission & Vision</title>
+        <meta name="description" content="Learn about Iqra Foundation's mission to make authentic Islamic education accessible online. Meet our team and discover our vision for modern Islamic learning." />
+        <meta property="og:title" content="About Iqra Foundation" />
+        <meta property="og:description" content="Our mission is to make authentic Islamic education accessible to everyone, everywhere, through structured online learning." />
+        <meta property="og:url" content="https://iqra-global.com/about" />
+      </Helmet>
       {/* Navbar */}
       <DashboardNav />
 
