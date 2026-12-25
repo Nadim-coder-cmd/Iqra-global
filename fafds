@@ -1,0 +1,46 @@
+[33mcommit e25dda45329b067bb5b3e8569cd5edf00b269905[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: Nadim-coder-cmd <uberpatel2019@gmail.com>
+Date:   Wed Dec 23 21:28:10 2026 -0500
+
+    Update start date to March 2027 and add Arabic honorific to hadith
+    
+    - Change program start date from February to March 2027 on all program cards and the promo poster
+    - Add "radiyallahu anhu" in Arabic after the companion's name in the home page hadith
+    
+    Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+[33mcommit cbb4c40c9445b220a82719660e9f202d5816305a[m
+Author: Nadim-coder-cmd <uberpatel2019@gmail.com>
+Date:   Wed Dec 23 20:35:55 2026 -0500
+
+    iqra-global-v1.1.4
+
+[33mcommit d3bd6d6408faaa72e79e4c295dae16c941bd82cf[m
+Author: Nadim-coder-cmd <uberpatel2019@gmail.com>
+Date:   Wed Dec 23 19:06:56 2026 -0500
+
+    iqra-global-v1.1.3
+
+[33mcommit cdbc77ac97da8ab311546a678b50fe9e9a11aa1c[m
+Author: Nadim-coder-cmd <uberpatel2019@gmail.com>
+Date:   Wed Dec 23 17:41:26 2026 -0500
+
+     iqra-global-v1.1.2
+
+[33mcommit acb30f8afc8497016021e483dbe88a0213d7f637[m
+Author: Nadim-coder-cmd <uberpatel2019@gmail.com>
+Date:   Wed Dec 16 03:40:56 2026 -0500
+
+    iqra-global-v1.0.2
+
+[33mcommit f7d001d99f3b84e971b2e5b1bb749f4e4b0c2cad[m
+Author: Nadim-coder-cmd <uberpatel2019@gmail.com>
+Date:   Sun Dec 13 22:41:20 2026 -0500
+
+    iqra-global-v1.0.1
+
+[33mcommit 74c589115b11be817771702dcd6ef1a40020f464[m
+Author: Nadim-coder-cmd <uberpatel2019@gmail.com>
+Date:   Sun Dec 13 21:20:22 2026 -0500
+
+    iqra-global-v1
