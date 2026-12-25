@@ -12,7 +12,13 @@
     "start": "npm run build && node back-end/email-sever.js",
     "dev:frontend": "npm --prefix front-end start",
     "dev:backend": "node back-end/email-sever.js",
+<<<<<<< HEAD
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose stop",
+    "dev": "npm run db:up && concurrently -n back,front -c blue,green \"npm run dev:backend\" \"npm run dev:frontend\""
+=======
     "dev": "npm run build && node back-end/email-sever.js"
+>>>>>>> 37f5139e92d63bd2c5e903d6d4e63d8f5b70f491
   },
   "dependencies": {
     "@azure/msal-node": "^7.2.4",
@@ -20,5 +26,8 @@
     "dotenv": "^16.4.5",
     "express": "^5.1.0",
     "mysql2": "^3.27.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
   }
 }

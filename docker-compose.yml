@@ -1,0 +1,36 @@
+# Local development database only (not used by GoDaddy).
+#
+#   Start:   docker compose up -d
+#   Stop:    docker compose down          (data is kept)
+#   Reset:   docker compose down -v       (deletes all data)
+#
+# Matching lines for back-end/.env:
+#   DB_HOST=127.0.0.1
+#   DB_PORT=3307
+#   DB_USER=root
+#   DB_PASSWORD=testpw
+#   DB_NAME=iqra_test
+
+services:
+  db:
+    image: mariadb:11
+    container_name: iqra-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: testpw
+      MARIADB_DATABASE: iqra_test
+    ports:
+      # 3307 on your computer -> 3306 in the container (avoids clashing with a local MySQL)
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - iqra-db-data:/var/lib/mysql
+      # Creates the registrations table automatically the first time the database starts
+      - ./back-end/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  iqra-db-data:

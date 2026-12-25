@@ -26,16 +26,14 @@ function getPool() {
       waitForConnections: true,
       connectionLimit: 5,
       connectTimeout: 10000,
-      // The hosted MySQL server uses caching_sha2_password auth, which requires
-      // a public key exchange on non-TLS connections. This flag enables that.
-      allowPublicKeyRetrieval: true,
+      multipleStatements: true, // schema.sql has several statements; app queries use execute()
     });
   }
 
   return pool;
 }
 
-// Creates the table if it doesn't exist yet (same SQL as db/schema.sql).
+// Creates the tables if they don't exist yet (same SQL as db/schema.sql).
 async function initDb() {
   const db = getPool();
 
@@ -53,7 +51,7 @@ async function initDb() {
       "utf8"
     );
     await db.query(schema);
-    console.log("Database connected; registrations table ready.");
+    console.log("Database connected; students/courses/enrollments tables ready.");
     return true;
   } catch (error) {
     console.error("Database init failed:", error.message);
@@ -62,38 +60,91 @@ async function initDb() {
 }
 
 class DuplicateRegistrationError extends Error {}
+class UnknownCourseError extends Error {}
 
-// Returns the new registration id. Throws DuplicateRegistrationError when the
-// same email has already registered for the same course.
+// Saves a registration across the relational tables:
+//   students (find or create) -> courses (lookup) -> enrollments (insert).
+// Returns the new enrollment id. Throws DuplicateRegistrationError when that
+// student is already enrolled in that course, UnknownCourseError if the course
+// name isn't in the courses table.
 async function saveRegistration(r) {
-  const db = getPool();
-  if (!db) return null;
+  const pool = getPool();
+  if (!pool) return null;
+
+  const conn = await pool.getConnection();
 
   try {
-    const [result] = await db.execute(
-      `INSERT INTO registrations
-         (first_name, last_name, age, parent_name, gender,
-          country, city, phone, email, course)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [
-        r.firstName,
-        r.lastName,
-        r.age,
-        r.parentName || null,
-        r.gender,
-        r.country,
-        r.city,
-        r.phone,
-        r.email,
-        r.course,
-      ]
+    await conn.beginTransaction();
+
+    const [courses] = await conn.execute(
+      "SELECT id FROM courses WHERE name = ?",
+      [r.course]
     );
-    return result.insertId;
+    if (courses.length === 0) throw new UnknownCourseError(r.course);
+    const courseId = courses[0].id;
+
+    // Same email + name = same student (siblings can share a parent's email).
+    const [existing] = await conn.execute(
+      `SELECT id FROM students
+        WHERE email = ? AND first_name = ? AND last_name = ?`,
+      [r.email, r.firstName, r.lastName]
+    );
+
+    let studentId;
+    if (existing.length > 0) {
+      studentId = existing[0].id;
+      // Keep contact details current with the latest sign-up.
+      await conn.execute(
+        `UPDATE students
+            SET age = ?, parent_name = ?, gender = ?,
+                country = ?, city = ?, phone = ?
+          WHERE id = ?`,
+        [
+          r.age,
+          r.parentName || null,
+          r.gender,
+          r.country,
+          r.city,
+          r.phone,
+          studentId,
+        ]
+      );
+    } else {
+      const [inserted] = await conn.execute(
+        `INSERT INTO students
+           (first_name, last_name, age, parent_name, gender,
+            country, city, phone, email)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          r.firstName,
+          r.lastName,
+          r.age,
+          r.parentName || null,
+          r.gender,
+          r.country,
+          r.city,
+          r.phone,
+          r.email,
+        ]
+      );
+      studentId = inserted.insertId;
+    }
+
+    const [enrollment] = await conn.execute(
+      "INSERT INTO enrollments (student_id, course_id) VALUES (?, ?)",
+      [studentId, courseId]
+    );
+
+    await conn.commit();
+    return enrollment.insertId;
   } catch (error) {
+    await conn.rollback().catch(() => {});
     if (error.code === "ER_DUP_ENTRY") {
       throw new DuplicateRegistrationError();
     }
     throw error;
+  } finally {
+    conn.release();
   }
 }
 
@@ -102,4 +153,5 @@ module.exports = {
   initDb,
   saveRegistration,
   DuplicateRegistrationError,
+  UnknownCourseError,
 };
