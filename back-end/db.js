@@ -26,6 +26,9 @@ function getPool() {
       waitForConnections: true,
       connectionLimit: 5,
       connectTimeout: 10000,
+      // The hosted MySQL server uses caching_sha2_password auth, which requires
+      // a public key exchange on non-TLS connections. This flag enables that.
+      allowPublicKeyRetrieval: true,
     });
   }
 
